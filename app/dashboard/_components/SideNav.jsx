@@ -1,0 +1,63 @@
+'use client';
+
+import { CircleUser, FileVideo, PanelsTopLeft, ShieldPlus } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import React from 'react';
+
+const SideNav = () => {
+  const path = usePathname();
+
+  const MenuOption = [
+    {
+      id: 1,
+      name: 'Dashboard',
+      path: '/dashboard',
+      icon: PanelsTopLeft,
+    },
+    {
+      id: 2,
+      name: 'Create New',
+      path: 'dashboard/create-new',
+      icon: FileVideo,
+    },
+    {
+      id: 3,
+      name: 'Upgrade',
+      path: '/upgrade',
+      icon: ShieldPlus,
+    },
+    {
+      id: 4,
+      name: 'Account',
+      path: '/account',
+      icon: CircleUser,
+    },
+  ];
+
+  return (
+    <div className="w-64 h-screen shadow-md  p-5 bg-white">
+      <div className="grid gap-3">
+        {MenuOption.map((item) => {
+          const isActive = path === item.path;
+          return (
+            <Link href={item.path} key={item.id} aria-current={isActive ? 'page' : undefined}>
+              <div
+                className={`flex items-center gap-3 p-3 rounded-md cursor-pointer transition-colors ${
+                  isActive
+                    ? 'bg-primary text-white'
+                    : 'hover:bg-primary hover:text-white text-gray-700'
+                }`}
+              >
+                <item.icon className="w-5 h-5" />
+                <h2 className="text-sm font-medium">{item.name}</h2>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+export default SideNav;
