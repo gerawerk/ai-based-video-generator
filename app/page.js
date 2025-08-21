@@ -28,7 +28,7 @@ export default function HomePage() {
         Sign In
       </Button>
       <Button
-        onClick={() => router.push("/signup")}
+        onClick={() => router.push("/sign-in")}
         className="text-sm font-medium"
       >
         Sign Up
